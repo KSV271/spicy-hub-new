@@ -195,7 +195,15 @@ document.getElementById("checkoutButton").onclick = checkout;
 /* WAITER */
 
 document.getElementById("waiterButton").onclick = () => {
-  showToast("Demo: Waiter request button tapped!");
+  const table = new URLSearchParams(window.location.search).get("table") || "Not specified";
+
+  const message = `Hello, waiter needed at Table ${table}.`;
+  const phone = "919354207257";
+
+  window.open(
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+    "_blank"
+  );
 };
 
 /* FEEDBACK */
